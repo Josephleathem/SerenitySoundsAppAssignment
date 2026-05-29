@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">Serenity Sounds App</string>
+    <string name="main_screen_title">Serenity Sounds</string>
+
+    <string name="breathe_song_title">Deep Breathing Waves</string>
+    <string name="breathe_song_description">Slow layered tones to guide calm, steady breaths.</string>
+
+    <string name="meditation_song_title">Evening Meditation</string>
+    <string name="meditation_song_description">Soft ambient layers for quiet focus and relaxation.</string>
+
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
 </resources>
