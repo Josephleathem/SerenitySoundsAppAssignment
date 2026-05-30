@@ -89,4 +89,54 @@ public class MainActivity extends AppCompatActivity {
         btnSongOnePlayPause.setVisibility(View.VISIBLE);
         btnSongTwoPlayPause.setVisibility(View.VISIBLE);
     }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+
+        if (songOnePlayer != null && songOnePlayer.isPlaying()) {
+            songOnePlayer.pause();
+        }
+        if (songTwoPlayer != null && songTwoPlayer.isPlaying()) {
+            songTwoPlayer.pause();
+        }
+
+        resetPlaybackUi();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+
+        if (songOnePlayer != null) {
+            if (songOnePlayer.isPlaying()) {
+                songOnePlayer.pause();
+            }
+            songOnePlayer.seekTo(0);
+        }
+
+        if (songTwoPlayer != null) {
+            if (songTwoPlayer.isPlaying()) {
+                songTwoPlayer.pause();
+            }
+            songTwoPlayer.seekTo(0);
+        }
+
+        resetPlaybackUi();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+
+        if (songOnePlayer != null) {
+            songOnePlayer.release();
+            songOnePlayer = null;
+        }
+
+        if (songTwoPlayer != null) {
+            songTwoPlayer.release();
+            songTwoPlayer = null;
+        }
+    }
 }
